@@ -80,10 +80,10 @@ class ObjectsClient:
         )
         response = client.objects.list_objects()
         for item in response:
-            yield item
+            print(item)
         # alternatively, you can paginate page-by-page
         for page in response.iter_pages():
-            yield page
+            print(page)
         """
         return self._raw_client.list_objects(
             prefix=prefix,
@@ -316,11 +316,10 @@ class AsyncObjectsClient:
         async def main() -> None:
             response = await client.objects.list_objects()
             async for item in response:
-                yield item
-
+                print(item)
             # alternatively, you can paginate page-by-page
             async for page in response.iter_pages():
-                yield page
+                print(page)
 
 
         asyncio.run(main())

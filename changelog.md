@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.6.0] - 2026-12-05
+### Added
+- **`tasks.create_task` `suppress_delivery`** — new optional parameter on the sync and async clients that stores a task with `STATUS_SENT` without delivering it, for reporting tasks the assignee already holds; it requires an assignee and cannot be combined with `isExecutedElsewhere`.
+
+### Changed
+- **`server` validation** — `Lattice` and `AsyncLattice` now raise a `ValueError` when the `server` argument contains characters other than letters, digits, `-`, `.`, `_` and `~`.
+- **OAuth token requests** — calls to `api/v1/oauth/token` are now sent without the bearer token header.
+
 ## [5.5.0] - 2026-11-09
 ### Added
 - **`Sensor.camera_configuration`** — new optional field of the new `CameraConfiguration` type that describes a camera sensor's zoom state through an optional `zoom_percentage`, where 0 is fully zoomed out and 100 is fully zoomed in.

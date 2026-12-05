@@ -48,7 +48,7 @@ class RawOauthClient:
         HttpResponse[GetTokenResponse]
             Access token response
         """
-        _response = self._client_wrapper.httpx_client.request(
+        _response = self._client_wrapper.httpx_client_without_token.request(
             "api/v1/oauth/token",
             method="POST",
             data={
@@ -134,7 +134,7 @@ class AsyncRawOauthClient:
         AsyncHttpResponse[GetTokenResponse]
             Access token response
         """
-        _response = await self._client_wrapper.httpx_client.request(
+        _response = await self._client_wrapper.httpx_client_without_token.request(
             "api/v1/oauth/token",
             method="POST",
             data={

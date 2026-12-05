@@ -60,6 +60,7 @@ class TasksClient:
         retry_strategy: typing.Optional[RetryStrategy] = OMIT,
         delivery_constraints: typing.Optional[DeliveryConstraints] = OMIT,
         execution_constraints: typing.Optional[ExecutionConstraints] = OMIT,
+        suppress_delivery: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Task:
         """
@@ -111,6 +112,12 @@ class TasksClient:
         execution_constraints : typing.Optional[ExecutionConstraints]
             Describes scheduling constraints for the agent executing the task after it has been delivered.
 
+        suppress_delivery : typing.Optional[bool]
+            If set, then the service will not deliver this request. Useful for reporting a task
+            that the assignee already holds. Requires an assignee, and cannot be combined with
+            isExecutedElsewhere. The task is stored with STATUS_SENT. A later cancel is delivered
+            as expected.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -141,6 +148,7 @@ class TasksClient:
             retry_strategy=retry_strategy,
             delivery_constraints=delivery_constraints,
             execution_constraints=execution_constraints,
+            suppress_delivery=suppress_delivery,
             request_options=request_options,
         )
         return _response.data
@@ -433,7 +441,7 @@ class TasksClient:
         )
         response = client.tasks.stream_tasks()
         for chunk in response:
-            yield chunk
+            print(chunk)
         """
         with self._raw_client.stream_tasks(
             heartbeat_interval_ms=heartbeat_interval_ms,
@@ -554,7 +562,7 @@ class TasksClient:
         )
         response = client.tasks.stream_as_agent()
         for chunk in response:
-            yield chunk
+            print(chunk)
         """
         with self._raw_client.stream_as_agent(
             agent_selector=agent_selector, heartbeat_interval_ms=heartbeat_interval_ms, request_options=request_options
@@ -611,7 +619,7 @@ class TasksClient:
             task_id="taskId",
         )
         for chunk in response:
-            yield chunk
+            print(chunk)
         """
         with self._raw_client.stream_manual_control_frames(
             task_id, heartbeat_interval_ms=heartbeat_interval_ms, request_options=request_options
@@ -718,6 +726,7 @@ class AsyncTasksClient:
         retry_strategy: typing.Optional[RetryStrategy] = OMIT,
         delivery_constraints: typing.Optional[DeliveryConstraints] = OMIT,
         execution_constraints: typing.Optional[ExecutionConstraints] = OMIT,
+        suppress_delivery: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Task:
         """
@@ -769,6 +778,12 @@ class AsyncTasksClient:
         execution_constraints : typing.Optional[ExecutionConstraints]
             Describes scheduling constraints for the agent executing the task after it has been delivered.
 
+        suppress_delivery : typing.Optional[bool]
+            If set, then the service will not deliver this request. Useful for reporting a task
+            that the assignee already holds. Requires an assignee, and cannot be combined with
+            isExecutedElsewhere. The task is stored with STATUS_SENT. A later cancel is delivered
+            as expected.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -807,6 +822,7 @@ class AsyncTasksClient:
             retry_strategy=retry_strategy,
             delivery_constraints=delivery_constraints,
             execution_constraints=execution_constraints,
+            suppress_delivery=suppress_delivery,
             request_options=request_options,
         )
         return _response.data
@@ -1136,7 +1152,7 @@ class AsyncTasksClient:
         async def main() -> None:
             response = client.tasks.stream_tasks()
             async for chunk in response:
-                yield chunk
+                print(chunk)
 
 
         asyncio.run(main())
@@ -1276,7 +1292,7 @@ class AsyncTasksClient:
         async def main() -> None:
             response = client.tasks.stream_as_agent()
             async for chunk in response:
-                yield chunk
+                print(chunk)
 
 
         asyncio.run(main())
@@ -1342,7 +1358,7 @@ class AsyncTasksClient:
                 task_id="taskId",
             )
             async for chunk in response:
-                yield chunk
+                print(chunk)
 
 
         asyncio.run(main())
