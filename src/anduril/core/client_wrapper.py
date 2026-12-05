@@ -33,12 +33,12 @@ class BaseClientWrapper:
         import platform
 
         headers: typing.Dict[str, str] = {
-            "User-Agent": "anduril-lattice-sdk/5.5.0",
+            "User-Agent": "anduril-lattice-sdk/5.6.0",
             "X-Codegen-Language": "Python",
             "X-Codegen-Runtime": f"python/{platform.python_version()}",
             "X-Codegen-Platform": f"{platform.system().lower()}/{platform.release()}",
             "X-Codegen-SDK-Name": "anduril-lattice-sdk",
-            "X-Codegen-SDK-Version": "5.5.0",
+            "X-Codegen-SDK-Version": "5.6.0",
             **(self.get_custom_headers() or {}),
         }
         if include_token:
@@ -104,6 +104,14 @@ class SyncClientWrapper(BaseClientWrapper):
             base_max_retries=self.get_max_retries(),
             logging_config=self._logging,
         )
+        self.httpx_client_without_token = HttpClient(
+            httpx_client=httpx_client,
+            base_headers=lambda: self.get_headers(include_token=False),
+            base_timeout=self.get_timeout,
+            base_url=self.get_base_url,
+            base_max_retries=self.get_max_retries(),
+            logging_config=self._logging,
+        )
 
 
 class AsyncClientWrapper(BaseClientWrapper):
@@ -139,6 +147,14 @@ class AsyncClientWrapper(BaseClientWrapper):
             base_url=self.get_base_url,
             base_max_retries=self.get_max_retries(),
             async_base_headers=self.async_get_headers,
+            logging_config=self._logging,
+        )
+        self.httpx_client_without_token = AsyncHttpClient(
+            httpx_client=httpx_client,
+            base_headers=lambda: self.get_headers(include_token=False),
+            base_timeout=self.get_timeout,
+            base_url=self.get_base_url,
+            base_max_retries=self.get_max_retries(),
             logging_config=self._logging,
         )
 
