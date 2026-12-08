@@ -1,5 +1,14 @@
 # Changelog
 
+## [5.6.0] - 2026-12-08
+### Added
+- **`suppress_delivery`** — new optional parameter on sync and async task creation that stores the task with `STATUS_SENT` without delivering it, which is useful for reporting a task the assignee already holds; it requires an assignee and cannot be combined with `isExecutedElsewhere`.
+
+### Changed
+- **`objects.get_object`** — HTTP 507 (`INSUFFICIENT_STORAGE`) responses now raise `InsufficientStorageError` when the object exceeds the node's size limit, and the docs now describe configurable object size limits of 1 GiB up to 100 GiB, with HTTP 413 on oversized uploads.
+- **`server`** — `Lattice` and `AsyncLattice` now raise a `ValueError` when `server` contains characters other than letters, digits, `-`, `.`, `_` and `~`.
+- **OAuth token requests** — calls to `api/v1/oauth/token` no longer include the bearer token in their headers.
+
 ## [5.5.0] - 2026-11-09
 ### Added
 - **`Sensor.camera_configuration`** — new optional field of the new `CameraConfiguration` type that describes a camera sensor's zoom state through an optional `zoom_percentage`, where 0 is fully zoomed out and 100 is fully zoomed in.
