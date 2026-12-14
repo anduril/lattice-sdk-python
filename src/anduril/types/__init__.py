@@ -156,6 +156,7 @@ if typing.TYPE_CHECKING:
     from .mil_view_nationality import MilViewNationality
     from .mode5 import Mode5
     from .mode5mode5interrogation_response import Mode5Mode5InterrogationResponse
+    from .mode5mode5nationality import Mode5Mode5Nationality
     from .mode_s import ModeS
     from .mpeg_ts_ingress import MpegTsIngress
     from .mpeg_ts_settings import MpegTsSettings
@@ -419,6 +420,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "MilViewNationality": ".mil_view_nationality",
     "Mode5": ".mode5",
     "Mode5Mode5InterrogationResponse": ".mode5mode5interrogation_response",
+    "Mode5Mode5Nationality": ".mode5mode5nationality",
     "ModeS": ".mode_s",
     "MpegTsIngress": ".mpeg_ts_ingress",
     "MpegTsSettings": ".mpeg_ts_settings",
@@ -706,6 +708,7 @@ __all__ = [
     "MilViewNationality",
     "Mode5",
     "Mode5Mode5InterrogationResponse",
+    "Mode5Mode5Nationality",
     "ModeS",
     "MpegTsIngress",
     "MpegTsSettings",

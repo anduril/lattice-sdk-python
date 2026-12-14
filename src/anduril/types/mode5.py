@@ -7,6 +7,7 @@ import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
 from .mode5mode5interrogation_response import Mode5Mode5InterrogationResponse
+from .mode5mode5nationality import Mode5Mode5Nationality
 
 
 class Mode5(UniversalBaseModel):
@@ -38,6 +39,20 @@ class Mode5(UniversalBaseModel):
     ] = None
     """
     The Mode 5 platform identification code.
+    """
+
+    mode5nationality: typing_extensions.Annotated[
+        typing.Optional[Mode5Mode5Nationality],
+        FieldMetadata(alias="mode5Nationality"),
+        pydantic.Field(
+            alias="mode5Nationality",
+            description="The nationality or alliance included in the Mode 5 interrogation response. This value combined with the Mode 5\n Platform ID provides a unique ID for assets from the respective nation. Used in conjunction with the Mode 5\n platform ID it provides IFF/SIF capabilities.",
+        ),
+    ] = None
+    """
+    The nationality or alliance included in the Mode 5 interrogation response. This value combined with the Mode 5
+     Platform ID provides a unique ID for assets from the respective nation. Used in conjunction with the Mode 5
+     platform ID it provides IFF/SIF capabilities.
     """
 
     if IS_PYDANTIC_V2:

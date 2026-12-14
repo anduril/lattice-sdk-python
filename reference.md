@@ -539,7 +539,7 @@ the gRPC StreamEntityComponents endpoint.
 </details>
 
 ## Tasks
-<details><summary><code>client.tasks.<a href="src/anduril/tasks/client.py#L49-L146">create_task</a>(...) -> Task</code></summary>
+<details><summary><code>client.tasks.<a href="src/anduril/tasks/client.py#L49-L154">create_task</a>(...) -> Task</code></summary>
 <dl>
 <dd>
 
@@ -699,6 +699,19 @@ task. For example, an entity Objective, an entity Keep In Zone, etc.
 <dl>
 <dd>
 
+**suppress_delivery:** `typing.Optional[bool]` 
+
+If set, then the service will not deliver this request. Useful for reporting a task
+that the assignee already holds. Requires an assignee, and cannot be combined with
+isExecutedElsewhere. The task is stored with STATUS_SENT. A later cancel is delivered
+as expected.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
     
 </dd>
@@ -711,7 +724,7 @@ task. For example, an entity Objective, an entity Keep In Zone, etc.
 </dl>
 </details>
 
-<details><summary><code>client.tasks.<a href="src/anduril/tasks/client.py#L148-L185">get_task</a>(...) -> Task</code></summary>
+<details><summary><code>client.tasks.<a href="src/anduril/tasks/client.py#L156-L193">get_task</a>(...) -> Task</code></summary>
 <dl>
 <dd>
 
@@ -792,7 +805,7 @@ client.tasks.get_task(
 </dl>
 </details>
 
-<details><summary><code>client.tasks.<a href="src/anduril/tasks/client.py#L187-L252">update_task_status</a>(...) -> Task</code></summary>
+<details><summary><code>client.tasks.<a href="src/anduril/tasks/client.py#L195-L260">update_task_status</a>(...) -> Task</code></summary>
 <dl>
 <dd>
 
@@ -905,7 +918,7 @@ is known are considered stale and ignored.
 </dl>
 </details>
 
-<details><summary><code>client.tasks.<a href="src/anduril/tasks/client.py#L254-L302">cancel_task</a>(...) -> Task</code></summary>
+<details><summary><code>client.tasks.<a href="src/anduril/tasks/client.py#L262-L310">cancel_task</a>(...) -> Task</code></summary>
 <dl>
 <dd>
 
@@ -996,7 +1009,7 @@ client.tasks.cancel_task(
 </dl>
 </details>
 
-<details><summary><code>client.tasks.<a href="src/anduril/tasks/client.py#L304-L367">query_tasks</a>(...) -> TaskQueryResults</code></summary>
+<details><summary><code>client.tasks.<a href="src/anduril/tasks/client.py#L312-L375">query_tasks</a>(...) -> TaskQueryResults</code></summary>
 <dl>
 <dd>
 
@@ -1107,7 +1120,7 @@ any of the remaining parameters, but not both.
 </dl>
 </details>
 
-<details><summary><code>client.tasks.<a href="src/anduril/tasks/client.py#L369-L449">stream_tasks</a>(...) -> typing.Iterator[bytes]</code></summary>
+<details><summary><code>client.tasks.<a href="src/anduril/tasks/client.py#L377-L457">stream_tasks</a>(...) -> typing.Iterator[bytes]</code></summary>
 <dl>
 <dd>
 
@@ -1248,7 +1261,7 @@ Either provide `parentTaskId` or any combination of the other filters, but not b
 </dl>
 </details>
 
-<details><summary><code>client.tasks.<a href="src/anduril/tasks/client.py#L451-L503">listen_as_agent</a>(...) -> AgentRequest</code></summary>
+<details><summary><code>client.tasks.<a href="src/anduril/tasks/client.py#L459-L511">listen_as_agent</a>(...) -> AgentRequest</code></summary>
 <dl>
 <dd>
 
@@ -1339,7 +1352,7 @@ client.tasks.listen_as_agent()
 </dl>
 </details>
 
-<details><summary><code>client.tasks.<a href="src/anduril/tasks/client.py#L505-L562">stream_as_agent</a>(...) -> typing.Iterator[bytes]</code></summary>
+<details><summary><code>client.tasks.<a href="src/anduril/tasks/client.py#L513-L570">stream_as_agent</a>(...) -> typing.Iterator[bytes]</code></summary>
 <dl>
 <dd>
 
@@ -1435,7 +1448,7 @@ client.tasks.stream_as_agent()
 </dl>
 </details>
 
-<details><summary><code>client.tasks.<a href="src/anduril/tasks/client.py#L564-L619">stream_manual_control_frames</a>(...) -> typing.Iterator[bytes]</code></summary>
+<details><summary><code>client.tasks.<a href="src/anduril/tasks/client.py#L572-L627">stream_manual_control_frames</a>(...) -> typing.Iterator[bytes]</code></summary>
 <dl>
 <dd>
 
@@ -1529,7 +1542,7 @@ client.tasks.stream_manual_control_frames(
 </dl>
 </details>
 
-<details><summary><code>client.tasks.<a href="src/anduril/tasks/client.py#L621-L689">send_manual_control_frame</a>(...) -> ManualControlFrameResponse</code></summary>
+<details><summary><code>client.tasks.<a href="src/anduril/tasks/client.py#L629-L697">send_manual_control_frame</a>(...) -> ManualControlFrameResponse</code></summary>
 <dl>
 <dd>
 
@@ -1757,7 +1770,7 @@ Filters out objects whose `last_updated_at` is earlier than this timestamp.
 </dl>
 </details>
 
-<details><summary><code>client.objects.<a href="src/anduril/objects/client.py#L97-L142">get_object</a>(...) -> typing.Iterator[bytes]</code></summary>
+<details><summary><code>client.objects.<a href="src/anduril/objects/client.py#L97-L146">get_object</a>(...) -> typing.Iterator[bytes]</code></summary>
 <dl>
 <dd>
 
@@ -1770,6 +1783,10 @@ Filters out objects whose `last_updated_at` is earlier than this timestamp.
 <dd>
 
 Fetches an object from your environment using the objectPath path parameter.
+
+The node serves objects it already stores regardless of their size. Otherwise, it pulls a full copy from another node and stores it locally before sending any object data.
+
+Before pulling, the node checks the object size for that path, which it also reports in the `Content-Length` header of a `HEAD` response. If that size exceeds the node's object size limit (the same limit as for uploads), the node returns HTTP 507 (`INSUFFICIENT_STORAGE`) without pulling the object. If the node doesn't know the size for that path (for example, after a recent upload to another node), it tries to pull the object without checking its size.
 </dd>
 </dl>
 </dd>
@@ -1847,7 +1864,7 @@ client.objects.get_object(
 </dl>
 </details>
 
-<details><summary><code>client.objects.<a href="src/anduril/objects/client.py#L144-L182">upload_object</a>(...) -> PathMetadata</code></summary>
+<details><summary><code>client.objects.<a href="src/anduril/objects/client.py#L148-L188">upload_object</a>(...) -> PathMetadata</code></summary>
 <dl>
 <dd>
 
@@ -1859,7 +1876,9 @@ client.objects.get_object(
 <dl>
 <dd>
 
-Uploads an object. The object must be 1 GiB or smaller.
+Uploads an object. A node's default object size limit is 1 GiB (1,073,741,824 bytes). A node can have a higher configured limit, up to 100 GiB (107,374,182,400 bytes). The limit can't be set below 1 GiB.
+
+If the value of the required `Content-Length` header exceeds the node's limit, the node returns HTTP 413 (`CONTENT_TOO_LARGE`). The error message gives the limit in bytes.
 </dd>
 </dl>
 </dd>
@@ -1929,7 +1948,7 @@ client.objects.upload_object(
 </dl>
 </details>
 
-<details><summary><code>client.objects.<a href="src/anduril/objects/client.py#L184-L213">delete_object</a>(...)</code></summary>
+<details><summary><code>client.objects.<a href="src/anduril/objects/client.py#L190-L219">delete_object</a>(...)</code></summary>
 <dl>
 <dd>
 
@@ -2003,7 +2022,7 @@ client.objects.delete_object(
 </dl>
 </details>
 
-<details><summary><code>client.objects.<a href="src/anduril/objects/client.py#L215-L246">get_object_metadata</a>(...)</code></summary>
+<details><summary><code>client.objects.<a href="src/anduril/objects/client.py#L221-L252">get_object_metadata</a>(...)</code></summary>
 <dl>
 <dd>
 

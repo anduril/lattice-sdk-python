@@ -1,5 +1,15 @@
 # Changelog
 
+## [5.6.0] - 2026-12-14
+### Added
+- **`tasks.create_task`** — new optional `suppress_delivery` parameter (sync and async) that stores a task with `STATUS_SENT` without delivering it, useful for reporting a task the assignee already holds.
+- **`Mode5.mode5nationality`** — new optional field of the new `Mode5Mode5Nationality` type identifying the nationality or alliance in a Mode 5 interrogation response.
+
+### Changed
+- **`objects.get_object`** — HTTP 507 responses now raise `InsufficientStorageError` when the object exceeds the node's size limit and can't be pulled; docs now describe configurable object size limits up to 100 GiB.
+- **OAuth token requests** — `oauth.get_token` no longer attaches the bearer token's Authorization header to the token request.
+- **`server` validation** — `Lattice` and `AsyncLattice` now raise a `ValueError` when `server` contains characters other than letters, digits, `-`, `.`, `_` and `~`.
+
 ## [5.5.0] - 2026-11-09
 ### Added
 - **`Sensor.camera_configuration`** — new optional field of the new `CameraConfiguration` type that describes a camera sensor's zoom state through an optional `zoom_percentage`, where 0 is fully zoomed out and 100 is fully zoomed in.

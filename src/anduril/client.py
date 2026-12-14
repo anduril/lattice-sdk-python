@@ -144,6 +144,10 @@ class Lattice:
         _defaulted_max_retries = max_retries if max_retries is not None else 2
         if server is not None:
             _server = server if server is not None else "example.developer.anduril.com"
+            if server is not None and any(not (c.isascii() and (c.isalnum() or c in "._~-")) for c in server):
+                raise ValueError(
+                    f'Invalid server "{server}". It can only contain letters, digits, "-", ".", "_" and "~".'
+                )
             _environment_url_templates = {
                 LatticeEnvironment.DEFAULT: "https://{server}",
             }
@@ -415,6 +419,10 @@ class AsyncLattice:
         _defaulted_max_retries = max_retries if max_retries is not None else 2
         if server is not None:
             _server = server if server is not None else "example.developer.anduril.com"
+            if server is not None and any(not (c.isascii() and (c.isalnum() or c in "._~-")) for c in server):
+                raise ValueError(
+                    f'Invalid server "{server}". It can only contain letters, digits, "-", ".", "_" and "~".'
+                )
             _environment_url_templates = {
                 LatticeEnvironment.DEFAULT: "https://{server}",
             }
