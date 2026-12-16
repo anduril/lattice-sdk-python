@@ -562,7 +562,7 @@ class EntitiesClient:
         )
         response = client.entities.stream_entities()
         for chunk in response:
-            yield chunk
+            print(chunk)
         """
         with self._raw_client.stream_entities(
             heartbeat_interval_ms=heartbeat_interval_ms,
@@ -1135,7 +1135,7 @@ class AsyncEntitiesClient:
         async def main() -> None:
             response = client.entities.stream_entities()
             async for chunk in response:
-                yield chunk
+                print(chunk)
 
 
         asyncio.run(main())
